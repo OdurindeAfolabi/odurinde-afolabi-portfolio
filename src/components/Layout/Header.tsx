@@ -7,8 +7,6 @@ const navLinks = [
   { label: 'Experience', href: '#experience' },
   { label: 'Education', href: '#education' },
   { label: 'Certifications', href: '#certifications' },
-  { label: 'Open Source', href: '#open-source' },
-  { label: 'Testimonials', href: '#testimonials' },
   { label: 'Blog', href: '#blog' },
   { label: 'Contact', href: '#contact' },
 ]

@@ -22,8 +22,10 @@ const PROJECTS = [
   { id: 'addosser-mfb', playStoreId: null, appStoreId: '1274506772' },
   { id: 'agapemate', playStoreId: 'com.saltech.agape_mate', appStoreId: '6503710005' },
   { id: 'innovastra-onecare', playStoreId: 'com.psplink.myonecare', appStoreId: '6478546775' },
-  { id: 'partywithme', playStoreId: null, appStoreId: '1662547988' },
+  { id: 'partywithme', playStoreId: 'com.saltech.partywithme', appStoreId: '6740833767' },
 ]
+
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 
 async function downloadImage(url, filepath) {
   const res = await fetch(url, {
@@ -31,9 +33,12 @@ async function downloadImage(url, filepath) {
   })
   if (!res.ok) throw new Error(`Download failed ${res.status}: ${url}`)
   const buf = Buffer.from(await res.arrayBuffer())
-  fs.mkdirSync(path.dirname(filepath), { recursive: true })
-  fs.writeFileSync(filepath, buf)
-  return filepath
+  const isPng = buf.length >= 8 && buf.subarray(0, 8).equals(PNG_SIGNATURE)
+  const ext = isPng ? 'png' : 'jpg'
+  const outPath = filepath.replace(/\.(jpg|png)$/, `.${ext}`)
+  fs.mkdirSync(path.dirname(outPath), { recursive: true })
+  fs.writeFileSync(outPath, buf)
+  return outPath
 }
 
 async function main() {
@@ -81,9 +86,9 @@ async function main() {
     }
 
     if (imageUrl) {
-      const ext = imageUrl.includes('.png') ? 'png' : 'jpg'
-      const filepath = path.join(PROJECTS_DIR, `${proj.id}.${ext}`)
-      await downloadImage(imageUrl, filepath)
+      const filepath = path.join(PROJECTS_DIR, `${proj.id}.jpg`)
+      const outPath = await downloadImage(imageUrl, filepath)
+      const ext = path.extname(outPath).slice(1)
       const relativePath = `/projects/${proj.id}.${ext}`
       results.push({ id: proj.id, path: relativePath, source })
       console.log(`  ✓ ${proj.id} (${source}) -> public${path.sep}projects${path.sep}${proj.id}.${ext}`)

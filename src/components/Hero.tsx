@@ -38,6 +38,16 @@ export function Hero() {
             >
               View projects
             </a>
+            {site.resumePdf && site.resumePdf !== '#' && (
+              <a
+                href={site.resumePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-lg border border-slate-600 px-6 py-3 text-sm font-medium text-slate-300 hover:border-[#3b82f6] hover:text-[#3b82f6] transition-colors"
+              >
+                Download resume
+              </a>
+            )}
           </motion.div>
         </motion.div>
         <motion.div

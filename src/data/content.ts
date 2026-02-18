@@ -6,7 +6,6 @@ export const site = {
   location: 'Lagos, Nigeria',
   linkedin: 'https://www.linkedin.com/in/odurindeafolabi',
   github: 'https://github.com/OdurindeAfolabi',
-  twitter: 'https://twitter.com/odurindeafolabi',
   avatar: '/avatar.jpg',
   resumePdf: '#', // Add your resume PDF URL when hosted
 }
@@ -180,10 +179,12 @@ export const projects: Project[] = [
   },
   {
     id: 'partywithme',
-    name: 'Party With Me',
-    description: 'Find parties and events nearby, create your own, invite friends, and buy tickets—social event planning app.',
+    name: 'PartyWitMe',
+    description: 'All-in-one event planning app by SalTech: discover events, create and manage public or private events, book venues and services, invite friends, buy and scan tickets.',
     tags: ['Flutter', 'Events', 'Social'],
-    appStore: 'https://apps.apple.com/us/app/party-with-me/id1662547988',
+    appStore: 'https://apps.apple.com/us/app/partywitme-event-planner/id6740833767',
+    playStore: 'https://play.google.com/store/apps/details?id=com.saltech.partywithme',
+    image: '/projects/partywithme.png',
   },
 ]
 
@@ -195,23 +196,6 @@ export const certifications = [
   },
 ]
 
-export const openSource = [
-  { name: 'Contributions welcome', description: 'Highlight your open-source repos or contributions here.', url: site.github },
-]
-
-export const testimonials = [
-  {
-    quote: 'Odurinde consistently delivered scalable mobile solutions and raised our team\'s quality bar.',
-    author: 'Team Lead',
-    role: 'PremiumTrust Bank',
-  },
-  {
-    quote: 'Strong architecture and clean code—mobile features shipped on time with fewer bugs.',
-    author: 'Product',
-    role: 'Cross-functional',
-  },
-]
-
-export const blogPosts: { slug: string; title: string; date: string; excerpt: string; tag: string }[] = [
-  { slug: 'coming-soon', title: 'Blog coming soon', date: '2025', excerpt: 'Technical posts on Flutter, architecture, and mobile engineering.', tag: 'Meta' },
-]
+// Add your actual LinkedIn post URLs here. Get the URL by opening a post on LinkedIn and copying the link.
+// Example: { slug: 'my-post', title: '...', date: 'Jan 2024', excerpt: '...', tag: 'Flutter', url: 'https://www.linkedin.com/feed/update/urn:li:activity:...' }
+export const blogPosts: { slug: string; title: string; date: string; excerpt: string; tag: string; url: string }[] = []

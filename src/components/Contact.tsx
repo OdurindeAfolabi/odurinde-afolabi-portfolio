@@ -46,14 +46,6 @@ export function Contact() {
           >
             GitHub
           </a>
-          <a
-            href={site.twitter}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg border border-slate-600 px-4 py-2 text-sm text-slate-300 hover:border-[#3b82f6] hover:text-[#3b82f6] transition-colors"
-          >
-            Twitter / X
-          </a>
         </div>
       </motion.div>
     </Section>
