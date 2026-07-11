@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { CursorGlow, ParticleField } from './ui/ParticleField'
 
 const orbs = [
   { size: 480, x: '12%', y: '15%', color: 'rgba(99, 102, 241, 0.20)', duration: 22, delay: 0 },
@@ -45,6 +46,9 @@ export function AnimatedBackground() {
           }}
         />
       ))}
+      {/* Interactive constellation + cursor glow */}
+      <ParticleField />
+      <CursorGlow />
       {/* Fine grid, fading toward the bottom */}
       <div
         className="absolute inset-0 opacity-[0.05]"

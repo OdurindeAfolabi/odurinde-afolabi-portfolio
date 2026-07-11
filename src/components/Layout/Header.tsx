@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
+import { Logo } from '../ui/Logo'
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -54,11 +55,17 @@ export function Header() {
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a
-          href="#"
-          className="font-display text-lg font-bold tracking-tight text-white transition-colors hover:text-[#818cf8]"
-        >
-          OA<span className="text-gradient">.</span>
+        <a href="#" className="group flex items-center gap-2.5">
+          <motion.span
+            whileHover={{ rotate: -8, scale: 1.08 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+            className="inline-block drop-shadow-[0_0_14px_rgba(99,102,241,0.5)]"
+          >
+            <Logo className="h-9 w-9" id="logo-header" />
+          </motion.span>
+          <span className="hidden font-display text-lg font-bold tracking-tight text-white transition-colors group-hover:text-[#c7d2fe] sm:inline">
+            Odurinde<span className="text-gradient">.</span>
+          </span>
         </a>
         <ul className="hidden items-center gap-7 md:flex">
           {navLinks.map((link) => (

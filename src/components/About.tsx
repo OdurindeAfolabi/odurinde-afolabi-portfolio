@@ -17,19 +17,91 @@ const icons: Record<string, React.ReactNode> = {
   ),
 }
 
+const code = {
+  comment: 'text-slate-500',
+  keyword: 'text-[#c084fc]',
+  type: 'text-[#7dd3fc]',
+  string: 'text-[#86efac]',
+  number: 'text-[#fbbf24]',
+  prop: 'text-[#a5b4fc]',
+  plain: 'text-slate-200',
+}
+
+function DevCard() {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[#1c2940] bg-[#080d18]">
+      <div className="flex items-center gap-2 border-b border-[#1c2940] px-5 py-3">
+        <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+        <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+        <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+        <span className="ml-3 font-mono text-xs text-slate-500">odurinde.dart</span>
+      </div>
+      <pre className="overflow-x-auto p-6 font-mono text-[13px] leading-7">
+        <code>
+          <span className={code.comment}>{'// Always shipping.\n'}</span>
+          <span className={code.keyword}>{'final '}</span>
+          <span className={code.plain}>{'engineer = '}</span>
+          <span className={code.type}>{'MobileEngineer'}</span>
+          <span className={code.plain}>{'(\n'}</span>
+          <span className={code.prop}>{'  name'}</span>
+          <span className={code.plain}>{': '}</span>
+          <span className={code.string}>{"'Odurinde Afolabi'"}</span>
+          <span className={code.plain}>{',\n'}</span>
+          <span className={code.prop}>{'  stack'}</span>
+          <span className={code.plain}>{': ['}</span>
+          <span className={code.type}>{'Flutter'}</span>
+          <span className={code.plain}>{', '}</span>
+          <span className={code.type}>{'SwiftUI'}</span>
+          <span className={code.plain}>{', '}</span>
+          <span className={code.type}>{'Compose'}</span>
+          <span className={code.plain}>{'],\n'}</span>
+          <span className={code.prop}>{'  experience'}</span>
+          <span className={code.plain}>{': '}</span>
+          <span className={code.number}>{'6'}</span>
+          <span className={code.plain}>{'.years,\n'}</span>
+          <span className={code.prop}>{'  shipped'}</span>
+          <span className={code.plain}>{': '}</span>
+          <span className={code.number}>{'10'}</span>
+          <span className={code.plain}>{'.apps,\n'}</span>
+          <span className={code.prop}>{'  currently'}</span>
+          <span className={code.plain}>{': '}</span>
+          <span className={code.string}>{"'Building L2U @ SUPER TRUST'"}</span>
+          <span className={code.plain}>{',\n'}</span>
+          <span className={code.prop}>{'  aiForward'}</span>
+          <span className={code.plain}>{': '}</span>
+          <span className={code.keyword}>{'true'}</span>
+          <span className={code.plain}>{',\n);'}</span>
+          <span className="animate-blink text-[#818cf8]">▌</span>
+        </code>
+      </pre>
+    </div>
+  )
+}
+
 export function About() {
   return (
     <Section id="about" kicker="01 · About" title="Who I am" subtitle="A bit about me and what I bring to a team.">
       <div className="grid gap-10 lg:grid-cols-5">
-        <SpotlightCard
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="gradient-ring rounded-2xl bg-[#0e1626]/80 p-8 backdrop-blur-sm md:p-10 lg:col-span-3"
-        >
-          <p className="text-lg leading-relaxed text-slate-300">{about}</p>
-        </SpotlightCard>
+        <div className="flex flex-col gap-6 lg:col-span-3">
+          <SpotlightCard
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="gradient-ring rounded-2xl bg-[#0e1626]/80 p-8 backdrop-blur-sm md:p-10"
+          >
+            <p className="text-lg leading-relaxed text-slate-300">{about}</p>
+          </SpotlightCard>
+          <SpotlightCard
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="rounded-2xl"
+          >
+            <DevCard />
+          </SpotlightCard>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1 lg:gap-4 xl:grid-cols-2">
           {aboutHighlights.map((item, i) => (
             <SpotlightCard

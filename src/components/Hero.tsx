@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { site, stats, summary } from '../data/content'
+import { Tilt } from './ui/Tilt'
 
 const phoneScreens = [
   { src: '/projects/blayzz.jpg', label: 'Blayzz · PremiumTrust Bank' },
@@ -175,7 +176,9 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="hidden flex-shrink-0 sm:block"
         >
-          <PhoneMockup />
+          <Tilt max={9}>
+            <PhoneMockup />
+          </Tilt>
         </motion.div>
       </div>
       {/* Scroll cue */}
