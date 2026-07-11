@@ -1,45 +1,41 @@
 import { motion } from 'framer-motion'
 
 const orbs = [
-  { width: 400, height: 400, x: '10%', y: '20%', color: 'rgba(59, 130, 246, 0.25)', duration: 20, delay: 0 },
-  { width: 320, height: 320, x: '70%', y: '60%', color: 'rgba(99, 102, 241, 0.2)', duration: 25, delay: 2 },
-  { width: 280, height: 280, x: '50%', y: '80%', color: 'rgba(59, 130, 246, 0.18)', duration: 22, delay: 1 },
-  { width: 360, height: 360, x: '85%', y: '15%', color: 'rgba(139, 92, 246, 0.15)', duration: 28, delay: 3 },
-  { width: 240, height: 240, x: '5%', y: '70%', color: 'rgba(59, 130, 246, 0.2)', duration: 18, delay: 0.5 },
-  { width: 200, height: 200, x: '60%', y: '35%', color: 'rgba(34, 211, 238, 0.12)', duration: 24, delay: 1.5 },
+  { size: 480, x: '12%', y: '15%', color: 'rgba(99, 102, 241, 0.20)', duration: 22, delay: 0 },
+  { size: 380, x: '78%', y: '55%', color: 'rgba(34, 211, 238, 0.10)', duration: 26, delay: 2 },
+  { size: 320, x: '45%', y: '85%', color: 'rgba(167, 139, 250, 0.14)', duration: 24, delay: 1 },
+  { size: 400, x: '88%', y: '12%', color: 'rgba(129, 140, 248, 0.14)', duration: 28, delay: 3 },
+  { size: 260, x: '5%', y: '68%', color: 'rgba(56, 189, 248, 0.12)', duration: 20, delay: 0.5 },
 ]
 
 export function AnimatedBackground() {
   return (
-    <div
-      className="fixed inset-0 -z-10 overflow-hidden pointer-events-none"
-      aria-hidden
-    >
-      {/* Base gradient so it's not pure black */}
+    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden>
+      {/* Aurora base */}
       <div
-        className="absolute inset-0 opacity-100"
+        className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 120% 80% at 50% 0%, rgba(30, 58, 138, 0.25) 0%, transparent 50%), radial-gradient(ellipse 80% 50% at 80% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%), radial-gradient(ellipse 60% 80% at 20% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%)',
+            'radial-gradient(ellipse 110% 65% at 50% -10%, rgba(67, 56, 202, 0.28) 0%, transparent 55%), radial-gradient(ellipse 70% 50% at 85% 40%, rgba(34, 211, 238, 0.06) 0%, transparent 55%), radial-gradient(ellipse 60% 70% at 12% 85%, rgba(139, 92, 246, 0.08) 0%, transparent 55%)',
         }}
       />
-      {/* Animated blur orbs */}
+      {/* Drifting blur orbs */}
       {orbs.map((orb, i) => (
         <motion.div
           key={i}
           className="absolute rounded-full blur-3xl"
           style={{
-            width: orb.width,
-            height: orb.height,
+            width: orb.size,
+            height: orb.size,
             left: orb.x,
             top: orb.y,
             background: orb.color,
             transform: 'translate(-50%, -50%)',
           }}
           animate={{
-            x: ['0%', '5%', '-3%', '2%', '0%'],
-            y: ['0%', '-4%', '3%', '2%', '0%'],
-            scale: [1, 1.1, 0.95, 1.05, 1],
+            x: ['0%', '6%', '-4%', '3%', '0%'],
+            y: ['0%', '-5%', '4%', '2%', '0%'],
+            scale: [1, 1.12, 0.94, 1.06, 1],
           }}
           transition={{
             duration: orb.duration,
@@ -49,15 +45,24 @@ export function AnimatedBackground() {
           }}
         />
       ))}
-      {/* Subtle grid overlay */}
+      {/* Fine grid, fading toward the bottom */}
       <div
-        className="absolute inset-0 opacity-[0.04]"
+        className="absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(59, 130, 246, 0.4) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(59, 130, 246, 0.4) 1px, transparent 1px)
+            linear-gradient(rgba(129, 140, 248, 0.5) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(129, 140, 248, 0.5) 1px, transparent 1px)
           `,
-          backgroundSize: '48px 48px',
+          backgroundSize: '56px 56px',
+          maskImage: 'linear-gradient(180deg, #000 0%, transparent 80%)',
+          WebkitMaskImage: 'linear-gradient(180deg, #000 0%, transparent 80%)',
+        }}
+      />
+      {/* Vignette to keep edges calm */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse 90% 90% at 50% 50%, transparent 55%, rgba(6, 10, 19, 0.8) 100%)',
         }}
       />
     </div>

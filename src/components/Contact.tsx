@@ -1,53 +1,74 @@
 import { motion } from 'framer-motion'
 import { Section } from './Section'
+import { SpotlightCard } from './ui/SpotlightCard'
 import { site } from '../data/content'
 
 export function Contact() {
   return (
-    <Section id="contact" title="Contact" subtitle="Get in touch.">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
+    <Section id="contact" kicker="07 · Contact" title="Let's build something">
+      <SpotlightCard
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="rounded-2xl border border-slate-800 bg-[#1a2234] p-8 md:p-10 max-w-2xl"
+        transition={{ duration: 0.55 }}
+        className="gradient-ring relative overflow-hidden rounded-3xl bg-[#0e1626]/90 p-10 text-center backdrop-blur-sm md:p-16"
       >
-        <ul className="space-y-4 text-slate-300">
-          <li>
-            <span className="text-slate-500 block text-sm">Email</span>
-            <a href={`mailto:${site.email}`} className="text-[#3b82f6] hover:underline">
+        {/* Soft glow inside the card */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 70% at 50% 0%, rgba(99, 102, 241, 0.18) 0%, transparent 60%)',
+          }}
+        />
+        <div className="relative">
+          <h3 className="font-display mx-auto mb-4 max-w-2xl text-2xl font-bold text-white md:text-4xl">
+            Have a mobile product in mind, or a team that needs a{' '}
+            <span className="text-gradient">senior mobile engineer</span>?
+          </h3>
+          <p className="mx-auto mb-9 max-w-xl text-slate-400">
+            I'm open to full-time roles, contracts, and interesting collaborations. Based in {site.location}, working
+            remotely worldwide.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              href={`mailto:${site.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#6366f1] to-[#8b5cf6] px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_32px_rgba(99,102,241,0.4)] transition-shadow hover:shadow-[0_8px_44px_rgba(99,102,241,0.6)]"
+            >
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
               {site.email}
-            </a>
-          </li>
-          <li>
-            <span className="text-slate-500 block text-sm">Phone</span>
-            <a href={`tel:${site.phone}`} className="text-[#3b82f6] hover:underline">
-              {site.phone}
-            </a>
-          </li>
-          <li>
-            <span className="text-slate-500 block text-sm">Location</span>
-            <span>{site.location}</span>
-          </li>
-        </ul>
-        <div className="mt-8 flex gap-4">
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg border border-slate-600 px-4 py-2 text-sm text-slate-300 hover:border-[#3b82f6] hover:text-[#3b82f6] transition-colors"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg border border-slate-600 px-4 py-2 text-sm text-slate-300 hover:border-[#3b82f6] hover:text-[#3b82f6] transition-colors"
-          >
-            GitHub
-          </a>
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-full border border-slate-600 px-7 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-[#818cf8] hover:text-[#c7d2fe]"
+            >
+              LinkedIn
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-full border border-slate-600 px-7 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-[#818cf8] hover:text-[#c7d2fe]"
+            >
+              GitHub
+            </motion.a>
+          </div>
+          <p className="mt-8 font-mono text-xs text-slate-500">
+            {site.phone} · {site.location}
+          </p>
         </div>
-      </motion.div>
+      </SpotlightCard>
     </Section>
   )
 }

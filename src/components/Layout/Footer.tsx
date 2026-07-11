@@ -7,21 +7,28 @@ const social = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-[#0a0e17] py-12">
+    <footer className="border-t border-[#1c2940] py-12">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-sm text-slate-400">© {new Date().getFullYear()} Odurinde Afolabi. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div>
+            <p className="font-display text-lg font-bold text-white">
+              OA<span className="text-gradient">.</span>
+            </p>
+            <p className="mt-1 text-sm text-slate-500">
+              © {new Date().getFullYear()} {site.name}. Built with React, Tailwind & Framer Motion.
+            </p>
+          </div>
+          <div className="flex items-center gap-5">
             {social.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-[#3b82f6] transition-colors"
+                className="rounded-full border border-[#1c2940] p-2.5 text-slate-400 transition-all hover:border-[#6366f1]/60 hover:text-white"
                 aria-label={s.label}
               >
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <svg className="h-4.5 w-4.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                   <path d={s.icon} />
                 </svg>
               </a>

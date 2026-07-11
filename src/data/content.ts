@@ -1,18 +1,48 @@
 export const site = {
   name: 'Odurinde Afolabi',
   tagline: 'Mobile Engineer',
+  roles: ['Flutter Expert', 'Native iOS & Android', 'AI-Forward Development', 'Fintech & Banking Apps'],
   email: 'odurindeafolabi@gmail.com',
   phone: '+234-8140397899',
   location: 'Lagos, Nigeria',
   linkedin: 'https://www.linkedin.com/in/odurindeafolabi',
   github: 'https://github.com/OdurindeAfolabi',
   avatar: '/avatar.jpg',
-  resumePdf: '#', // Add your resume PDF URL when hosted
+  resumePdf: '/ODURINDE_AFOLABI_RESUME.pdf',
 }
 
-export const summary = `Mobile (Flutter) Engineer with more than five years of practical experience creating and delivering 10+ high-quality mobile applications for fast-paced companies. Proficient in architecting, designing, and developing efficient and scalable mobile applications that drive profitability and increase customer acquisitions.`
+export const summary = `Mobile (Flutter) Engineer with 6+ years of experience shipping 10+ high-quality apps for banking, fintech, healthcare, and commerce. Currently building L2U — a travel & shopping commerce platform — at SUPER TRUST in South Korea, with an AI-forward development workflow.`
 
-export const about = `I'm a Mobile Engineer focused on Flutter and native iOS/Android, with a track record of shipping secure, scalable apps for banking and fintech. I care about clean architecture, performance, and team practices—code reviews, testing, and mentoring. I've led mobile architecture and feature delivery at PremiumTrust Bank, SalTech, MotoPay, Addosser, and Innovastra, and I'm always exploring better ways to build and ship.`
+export const stats = [
+  { value: '10+', label: 'Apps shipped' },
+  { value: '6+', label: 'Years experience' },
+  { value: '4', label: 'Countries worked with' },
+]
+
+export const about = `I'm a Mobile Engineer focused on Flutter and native iOS/Android, with a track record of shipping secure, scalable apps for banking, fintech, and commerce. I care about clean architecture, performance, and team practices—code reviews, testing, and mentoring. I currently work at SUPER TRUST (South Korea) on L2U, a travel & shopping commerce platform, and have previously led mobile architecture and feature delivery at PremiumTrust Bank, SalTech, MotoPay, Addosser, and Innovastra.`
+
+export const aboutHighlights = [
+  {
+    title: 'Mobile-first engineering',
+    body: 'Flutter, SwiftUI, and Jetpack Compose — from architecture to App Store & Play Store release.',
+    icon: 'phone',
+  },
+  {
+    title: 'AI-forward workflow',
+    body: 'I integrate AI tooling across the development lifecycle to ship faster without sacrificing quality.',
+    icon: 'spark',
+  },
+  {
+    title: 'Fintech-grade security',
+    body: 'Banking apps built to regulatory standards — secure, monitored, and stable in production.',
+    icon: 'shield',
+  },
+  {
+    title: 'Ownership & mentorship',
+    body: 'Architecture reviews, testing culture, and mentoring — I raise the bar for the whole team.',
+    icon: 'users',
+  },
+]
 
 export const skills = {
   languages: ['Dart', 'Swift', 'Kotlin', 'Java', 'JavaScript', 'Python'],
@@ -35,12 +65,34 @@ export const education = {
   ],
 }
 
-export const experiences = [
+export interface Experience {
+  company: string
+  role: string
+  location: string
+  period: string
+  current?: boolean
+  bullets: string[]
+}
+
+export const experiences: Experience[] = [
+  {
+    company: 'SUPER TRUST (Contract)',
+    role: 'App Developer',
+    location: 'South Korea · Remote',
+    period: 'Apr 2025 – Present',
+    current: true,
+    bullets: [
+      'Core mobile engineer on L2U (l2u.co.kr) — a travel & shopping commerce platform for the Korean market unifying membership-priced hotel/resort booking with integrated shopping across electronics, fashion, beauty, and golf travel.',
+      'Drive an AI-forward mobile development workflow, using AI tooling across design-to-code, testing, and review to accelerate delivery while keeping quality high.',
+      'Build and maintain the L2U mobile experience end-to-end: architecture, feature delivery, performance, and release management.',
+      'Collaborate remotely with a cross-functional Korean team across product, design, and backend to ship on aggressive timelines.',
+    ],
+  },
   {
     company: 'PremiumTrust Bank',
     role: 'Mobile Engineer',
     location: 'Lagos',
-    period: 'Mar 2025 – Present',
+    period: 'Mar 2025 – Apr 2026',
     bullets: [
       'Key role in design, development, and improvement of Blayzz Mobile App and PremiumTrust Mobile App—secure, scalable banking experiences.',
       'Led mobile architecture reviews and implementations (clean architecture, modular design) for maintainability and rapid iteration.',
@@ -86,7 +138,7 @@ export const experiences = [
   {
     company: 'Innovastra Limited',
     role: 'Mobile Team Lead',
-    location: 'United Kingdom',
+    location: 'United Kingdom & Lagos',
     period: 'Oct 2021 – Feb 2024',
     bullets: [
       'Deployed native Swift apps to production; ~25% increase in engagement, ~15% decrease in crash rate.',
@@ -119,11 +171,25 @@ export interface Project {
   tags: string[]
   appStore?: string
   playStore?: string
+  website?: string
   image?: string
   links?: ProjectLink[]
+  featured?: boolean
+  highlight?: string
 }
 
 export const projects: Project[] = [
+  {
+    id: 'l2u',
+    name: 'L2U',
+    description:
+      'Travel & shopping commerce platform for the Korean market: membership-priced hotel, resort and pension booking worldwide, integrated shopping across electronics, fashion and beauty, golf travel packages, and the SUT rewards currency — one super-app for travel and commerce.',
+    tags: ['Flutter', 'Commerce', 'Travel', 'AI-forward'],
+    website: 'https://l2u.co.kr',
+    image: '/projects/l2u.png',
+    featured: true,
+    highlight: 'Currently building at SUPER TRUST',
+  },
   {
     id: 'blayzz',
     name: 'Blayzz',

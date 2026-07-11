@@ -1,44 +1,46 @@
-import { motion } from 'framer-motion'
 import { Section } from './Section'
+import { SpotlightCard } from './ui/SpotlightCard'
 import { blogPosts, site } from '../data/content'
 
 export function Blog() {
   return (
-    <Section id="blog" title="Blog" subtitle="Posts from my LinkedIn.">
-      <div className="grid gap-4 md:grid-cols-2">
+    <Section id="blog" kicker="06 · Writing" title="Blog" subtitle="Posts and updates I share on LinkedIn.">
+      <div className="grid gap-5 md:grid-cols-2">
         {blogPosts.length > 0 ? (
           blogPosts.map((post, i) => (
-            <motion.a
+            <SpotlightCard
               key={post.slug}
-              href={post.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="block rounded-xl border border-slate-800 bg-[#1a2234] p-6 hover:border-[#3b82f6]/50 transition-colors"
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="rounded-2xl border border-[#1c2940] bg-[#0e1626]/80 backdrop-blur-sm transition-colors hover:border-[#6366f1]/40"
             >
-              <span className="text-xs text-[#3b82f6]">{post.tag}</span>
-              <h3 className="text-lg font-semibold text-white mt-1">{post.title}</h3>
-              <p className="text-sm text-slate-400 mt-2">{post.excerpt}</p>
-              <p className="text-xs text-slate-500 mt-2">{post.date}</p>
-              <span className="text-xs text-[#3b82f6] mt-2 inline-block">Read on LinkedIn →</span>
-            </motion.a>
+              <a href={post.url} target="_blank" rel="noopener noreferrer" className="block p-6">
+                <span className="rounded-full bg-[#6366f1]/10 px-2.5 py-0.5 text-xs font-medium text-[#a5b4fc]">
+                  {post.tag}
+                </span>
+                <h3 className="mt-3 text-lg font-semibold text-white">{post.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{post.excerpt}</p>
+                <p className="mt-3 font-mono text-xs text-slate-500">{post.date}</p>
+                <span className="mt-3 inline-block text-sm font-medium text-[#a5b4fc]">
+                  Read on LinkedIn →
+                </span>
+              </a>
+            </SpotlightCard>
           ))
         ) : (
-          <motion.a
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
+          <SpotlightCard
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="col-span-full rounded-xl border border-slate-800 bg-[#1a2234] p-8 text-center hover:border-[#3b82f6]/50 transition-colors"
+            className="col-span-full rounded-2xl border border-[#1c2940] bg-[#0e1626]/80 backdrop-blur-sm transition-colors hover:border-[#6366f1]/40"
           >
-            <p className="text-slate-400 mb-4">I share technical posts and updates on LinkedIn.</p>
-            <span className="text-[#3b82f6] font-medium">Read my posts on LinkedIn →</span>
-          </motion.a>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="block p-10 text-center">
+              <p className="mb-3 text-slate-400">I share technical posts and updates on LinkedIn.</p>
+              <span className="font-medium text-[#a5b4fc]">Read my posts on LinkedIn →</span>
+            </a>
+          </SpotlightCard>
         )}
       </div>
     </Section>
