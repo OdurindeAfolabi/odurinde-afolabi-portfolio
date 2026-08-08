@@ -12,9 +12,9 @@
   --color-accent-muted: rgba(99, 102, 241, 0.15);
   --color-text: #eef2ff;
   --color-text-muted: #8b9bb4;
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Karla", "Helvetica Neue", system-ui, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 html {
@@ -53,8 +53,12 @@ body {
   background: #2a3b5c;
 }
 
+/* Fraunces' soft terminals and "wonk" give headings a hand-cut warmth
+   that a plain geometric sans can't fake. */
 .font-display {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 28, "WONK" 1;
 }
 
 /* Gradient headline text */

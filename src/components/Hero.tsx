@@ -18,7 +18,7 @@ function RoleRotator() {
     return () => clearInterval(id)
   }, [])
   return (
-    <span className="relative inline-block h-[1.6em] overflow-hidden align-bottom">
+    <span className="relative inline-block h-[1.5em] overflow-hidden align-bottom leading-[1.5em]">
       <AnimatePresence mode="wait">
         <motion.span
           key={site.roles[index]}
@@ -26,7 +26,7 @@ function RoleRotator() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: '-100%', opacity: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="inline-block text-gradient font-semibold"
+          className="block whitespace-nowrap text-gradient font-semibold leading-[1.5em]"
         >
           {site.roles[index]}
         </motion.span>
